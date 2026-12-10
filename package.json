@@ -1,0 +1,23 @@
+{
+  "name": "env-drift",
+  "version": "0.1.0",
+  "description": "Check static JS and TS environment references against .env.example",
+  "scripts": {
+    "test": "node --test",
+    "build": "esbuild analyzer.mjs --bundle --format=esm --platform=neutral --main-fields=module,main --minify --outfile=dist/analyzer.mjs && cp node_modules/@babel/parser/LICENSE dist/BABEL-LICENSE"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "dependencies": {
+    "@babel/parser": "8.1.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "bin": {
+    "env-drift": "bin/env-drift.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

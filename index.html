@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="قارن أسماء متغيرات البيئة في JavaScript وTypeScript مع .env.example داخل متصفحك.">
+  <title>Env Drift | فاحص متغيرات البيئة</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="demo.mjs"></script>
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="brand" href="./" dir="ltr"><img src="logo.png" alt="" width="32" height="32"> Env Drift</a>
+  <a class="source" href="https://github.com/iAymaan/env-drift">الكود على GitHub ↗</a>
+</nav></header>
+<main class="wrap">
+  <section class="hero">
+    <img src="logo.png" width="82" height="82" alt="">
+    <h1>اكتشف متغيرات البيئة الناقصة</h1>
+    <p>قارن الكود بملف <bdi><code>.env.example</code></bdi> قبل النشر. التحليل يتم داخل المتصفح.</p>
+  </section>
+  <section class="panel" aria-labelledby="demo-title">
+    <h2 id="demo-title">جرّب الفحص</h2>
+    <form id="form">
+      <div class="editors">
+        <label>الكود
+          <select id="language" aria-label="نوع ملف الكود">
+            <option value="input.tsx">TypeScript / TSX</option>
+            <option value="input.js">JavaScript / JSX</option>
+            <option value="input.ts">TypeScript (.ts)</option>
+          </select>
+          <textarea id="source" dir="ltr" spellcheck="false" required maxlength="1000000">const endpoint = process.env.API_URL;
+const token = process.env['API_TOKEN'];
+const region = import.meta.env.VITE_REGION;</textarea>
+        </label>
+        <label>قالب البيئة <bdi><code>.env.example</code></bdi>
+          <textarea id="template" dir="ltr" spellcheck="false" maxlength="1000000">API_URL=https://example.com
+VITE_REGION=me
+LEGACY_HOST=</textarea>
+        </label>
+      </div>
+      <div class="buttons">
+        <button class="primary" type="submit">افحص المتغيرات</button>
+        <button type="reset">استعد المثال</button>
+      </div>
+    </form>
+    <p id="status" role="status"></p>
+    <div id="results" class="editors" hidden>
+      <section><h2>ناقصة من القالب</h2><ul id="missing"></ul></section>
+      <section><h2>مذكورة دون استخدام مباشر</h2><ul id="unused"></ul></section>
+    </div>
+  </section>
+  <section class="panel setup">
+    <h2>شغّل الفحص في مشروعك</h2>
+    <p>استخدم سطر الأوامر أو شغّل GitHub Action تلقائيًا عند رفع التغييرات.</p>
+    <a href="https://github.com/iAymaan/env-drift#github-actions">خطوات الإعداد على GitHub ↗</a>
+  </section>
+</main>
+<footer class="wrap"><span>مفتوح المصدر برخصة MIT</span><span>يعرض الفحص أسماء المتغيرات فقط</span></footer>
+</body>
+</html>

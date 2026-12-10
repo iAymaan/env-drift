@@ -1,0 +1,33 @@
+name: Env Drift
+description: Compare static JavaScript and TypeScript environment variable references with your template
+branding:
+  icon: sliders
+  color: blue
+inputs:
+  root:
+    description: Directory to scan, relative to the checked-out workspace
+    default: '.'
+  template:
+    description: Path to the template relative to the scan directory
+    default: '.env.example'
+  strict:
+    description: Fail if template keys lack a static reference
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - shell: bash
+      env:
+        ENV_DRIFT_ROOT: ${{ inputs.root }}
+        ENV_DRIFT_TEMPLATE: ${{ inputs.template }}
+        ENV_DRIFT_STRICT: ${{ inputs.strict }}
+        ENV_DRIFT_ACTION: ${{ github.action_path }}
+      run: |
+        args=(--template="$ENV_DRIFT_TEMPLATE")
+        if [[ "$ENV_DRIFT_STRICT" == "true" ]]; then
+          args+=(--strict)
+        fi
+        node "$ENV_DRIFT_ACTION/bin/env-drift.mjs" "${args[@]}" -- "$ENV_DRIFT_ROOT"
